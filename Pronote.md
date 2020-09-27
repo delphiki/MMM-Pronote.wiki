@@ -1,0 +1,95 @@
+# Se connecter au Serveur de Pronote
+
+Le serveur de Pronote a besoin d'information pour se connecter:
+
+ * L'adresse de connection de votre pronote `url`
+ * Votre nom d'utilisateur `username`, de votre mot de passe `password`.
+ * Votre Geocalisation pour se connecter `cas`
+ * Votre Type de compte `account`
+ * Si vous avez plusieures enfants dans cette établissement `studentNumber`
+
+Détaillons ceci :) 
+
+## `url`
+
+L'adresse de connexion est l'adresse version PC de votre site de pronote.
+Il suffit de copier l'adresse de connexion et la coller dans le champ `url`
+
+Example en image:
+
+![](https://raw.githubusercontent.com/bugsounet/MMM-Pronote/master/screenshot/url.png)
+
+dans cette exemple le champ url serait : `url = "https://0590083v.index-education.net/pronote/",`
+
+## `username` et `password`
+
+username : nom d'utilisateur fourni par l’académie ou l'établissement scolaire
+password : mot de passe fourni par l’académie ou l'établissement scolaire
+
+## `cas`
+
+Géo-Localisation afin d’accéder a pronote selon l'identifiant fourni par l’établissement scolaire selon votre région
+
+Voici les `cas` possible:
+
+- Académie de Lyon (CAS : `ac-lyon`)
+- Académie de Montpellier (CAS : `ac-montpellier`)
+- Académie de Toulouse (CAS : `ac-toulouse`)
+- Académie de Grenoble (CAS : `ac-grenoble`)
+- Académie de Rouen (CAS : `ac-rouen`)
+- Académie de Rouen (Arsene76) (CAS : `arsene76`)
+- Académie de Lille (CAS : `ac-lille`)
+- Académie de Clermont-Ferrand (CAS : `ac-clermont`)
+- Académie de Reims (CAS : `ac-reims`)
+- Académie de Nancy-Metz (CAS : `ac-nancy-metz`)
+- Académie de Strasbourg (CAS : `ac-strasbourg`)
+- Académie de Caen (CAS : `ac-caen`)
+- Académie d'Orleans-Tours (CAS : `ac-orleans-tours`)
+- Académie de Besançon (CAS : `ac-besancon`)
+- Académie de Nantes (CAS : `ac-nantes`)
+- Académie de Bordeaux (CAS : `ac-bordeaux`)
+- Académie de Limoges (CAS : `ac-limoges`)
+- Académie de Poitiers (CAS : `ac-poitiers`)
+- Académie de Dijon (CAS : `ac-dijon`)
+- ENT "Île de France" (CAS : `iledefrance`)
+- ENT "Hauts-de-France" (CAS : `hdf`)
+- ENT "Seine-et-Marne" (CAS : `seine-et-marne`)
+- ENT "Toutatice" (Rennes) (CAS : `toutatice`)
+- ENT "Haute-Garonne" (CAS : `haute-garonne`)
+- ENT "Somme" (CAS : `somme`)
+- ENT "Agora 06" (Nice) (CAS : `agora06`)
+- ENT "Lycee Connecte" (Nouvelle-Aquitaine) (CAS : `lyceeconnecte`)
+- ENT "La Classe" (Lyon) (CAS : `laclasse`)
+
+  * A vous de définir le votre selon les identifiants fourni par l'académie ou l’établissement scolaire
+  * Exemple: l'établissement m'a fourni des identifiants ENT et je me situe dans le Hauts-de-France<br>
+dans ce cas la valeur `cas` sera `cas: "hdf",`
+  * Il est possible que votre établissement vous donne directement l'adresse de Pronote sans passer par l'identification du portail académique<br>
+dans ce cas, il suffit de définir votre `cas` avec la valeur: `cas: "none",`
+
+
+
+
+
+## `account`
+
+type de compte:
+
+ * `parent` : si vous voulez utiliser le compte parent
+ * `student`: si vous utilisez directement le compte de l'enfant 
+
+## `studentNumber`
+
+Uniquement si vous utiliser le compte parent et que vous avez plusieurs enfants.
+
+Permet de définir l'affichage du compte de l'enfant désiré par défaut.
+
+Malheureusement, cela fonctionne par numéro et non par prénom de l'enfant.
+
+* Exemple:
+
+Vous avez 2 enfants dans le même établissement: Bugsounet et Bugsounette 
+
+En essayant de definir `studentNumber: 1,` si vous avez Bugsounet<br>
+Dans ce cas: `studentNumber: 2,` sera Bugsounette<br>
+(ou inversement ! a vous de tester !)
