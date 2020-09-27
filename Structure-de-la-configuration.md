@@ -1,0 +1,128 @@
+# Configuration
+
+## Structure basique
+```js
+{
+  module: "MMM-Pronote",
+  position: "top_center",
+  config: {
+    debug: true,
+    url: null,
+    username: null,
+    password: null,
+    ...
+  }
+},
+```
+
+## Champs de configuration
+
+### Champ `debug`
+|Champ | type | valeur par défaut
+|---|---|---
+|debug | BOOLEAN | false
+
+Si vous définissez `debug` sur true `true`, les logs détaillé seront écrit en console. (généralement réservé aux développeurs)
+
+### Champ `url`, `username`, `password`, `cas`, `account`, `studentNumber`
+
+|Champ | type | valeur par défaut
+|---|---|---
+|url | STRING | null
+|username | STRING | null
+|password | STRING | null
+|cas | STRING | none
+|account | STRING | student
+
+Voir comment se connecter à [[Pronote]]
+
+### Champ `updateInterval`
+|Champ | type | valeur par défaut
+|---|---|---
+|updateInterval | STRING | "1h"
+
+delai de mises à jour automatique de `Pronote`. la valeur doit être exprimé en `h`, `m` et/ou `s` pour Heures, Minutes, Secondes.
+
+### Champ `PronoteKeepAlive`
+|Champ | type | valeur par défaut
+|---|---|---
+|PronoteKeepAlive | BOOLEAN | false
+
+Permet de garder la session de Pronote en vie. (évite de se re-identifier à chaque fois. Gain de temps pour récupérer les données)<br>
+*Actuellement en cours de test, laissez sur `false` est mieux pour le moment*
+
+### Champ `Header: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Header |  OBJECT | { ... }
+|- displayEstablishmentName | BOOLEAN | true
+|- displayStudentName | BOOLEAN | true
+|- displayStudentClass | BOOLEAN | true
+|- displayAvatar | BOOLEAN | true
+
+* `displayEstablishmentName`: Affiche le nom de l'établissement de l’élève avec le logo de Pronote.
+* `displayStudentName`: Affiche le nom de l’élève.
+* `displayStudentClass`: Affiche la classe de l’élève.
+* `displayAvatar`: Affiche l'avatar de l’élève. (non disponible en mode parent)
+
+### Champ `Timetables: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Timetables |  OBJECT | { ... }
+|- displayActual | BOOLEAN | true
+|- displayNextDay | BOOLEAN | true
+|- displayTeacher | BOOLEAN | true
+|- displayRoom | BOOLEAN | true
+
+* `displayActual`: Affiche l'emploi du temps du jour.
+* `displayNextDay`: Affiche l'emploi du temps du prochain jour de classe.
+* `displayTeacher`: Affiche le nom du professeur.
+* `displayRoom`: Affiche le numéro ou le nom de la salle de cours.
+
+### Champ `Averages: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Averages |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- displayStudent | BOOLEAN | true
+|- displayClass | BOOLEAN | true
+
+* `display`: Affiche la section de la moyenne de l’élève.
+* `displayStudent`: Affiche la moyenne de l’élève.
+* `displayClass`: Affiche la moyenne de la classe.
+ 
+### Champ `Marks: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Marks |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- searchDays | NUMBER | 7
+|- displayAverage | BOOLEAN | true
+|- displayCoeff | BOOLEAN | true
+
+* `display`: Affiche la section des note de l’élève.
+* `searchDays`: Permet une recherche des notes obtenues sur un nombre de jours voulu (jusqu'au jour actuel). Par default: les 7 derniers jours 
+* `displayAverage`: Affiche la moyenne de la matière.
+* `displayCoeff`: Affiche le coefficient de la note.
+
+### Champ `Homeworks: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Homeworks |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- searchDays | NUMBER | 7
+|- displayDescription | BOOLEAN | true
+
+* `display`: Affiche les devoirs à faire.
+* `searchDays`: Période de recherche pour les devoirs. Par défaut: les 7 prochains jours.
+* `displayDescription`: Affiche la description du devoir à effectuer.
+
+### Champ `Holidays: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Holidays |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- number| NUMBER | 3
+
+* `display`: Affiche les prochaines vacances.
+* `number`: Nombre de vacances a venir à afficher.
