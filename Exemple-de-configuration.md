@@ -9,6 +9,11 @@ Pour ceci utilisez le fichier de configuration de MagicMirror `config.js` pour c
   position: "top_center",
   config: {
     debug: false,
+    url: null,
+    username: null,
+    password: null,
+    cas: 'none',
+    account: 'student',
   }
 },
 ```
