@@ -1,6 +1,6 @@
 # Bienvenue dans le wiki de MMM-Pronote v1 Beta
 
-[XX/09/20] Ouverture de la Beta<br>
+[27/09/20] Ouverture de la Beta<br>
 
 ---
 Ce module permet d'afficher les informations du `Pronote` de votre enfant (ou de vos enfants)
