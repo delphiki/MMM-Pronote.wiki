@@ -93,3 +93,10 @@ Vous avez 2 enfants dans le même établissement: Bugsounet et Bugsounette
 En essayant de definir `studentNumber: 1,` si vous avez Bugsounet<br>
 Dans ce cas: `studentNumber: 2,` sera Bugsounette<br>
 (ou inversement ! a vous de tester !)
+
+* Si vous utilisez [MMM-GoogleAssistant](https://github.com/bugsounet/MMM-GoogleAssistant), un recipe a été créé afin de basculer de compte
+  * Copier le fichier `with-Pronote.js` situé dans le repertoire `resources`
+  * Placer ce dernier dans le repertoire `recipes` de [MMM-GoogleAssistant](https://github.com/bugsounet/MMM-GoogleAssistant/wiki)
+  * Ajoutez le a la configuration de vos recipes
+
+Pour basculer de compte dite simplement apres voir activer l'assistant: `Pronote enfant <numéro>`
