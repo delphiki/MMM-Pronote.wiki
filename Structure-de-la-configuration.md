@@ -51,6 +51,13 @@ delai de mises à jour automatique de `Pronote`. la valeur doit être exprimé e
 Permet de garder la session de Pronote en vie. (évite de se re-identifier à chaque fois. Gain de temps pour récupérer les données)<br>
 *Actuellement en cours de test, laissez sur `false` est mieux pour le moment*
 
+### Champ `PeriodType`
+|Champ | type | valeur par défaut
+|---|---|---
+|PeriodType | STRING | "semester"
+
+Permet de choisir la périodicité de votre établissement: `semester` pour semestre, `trimester` pour trimestre
+
 ### Champ `Header: {}`
 |Champ (-Sous champ) | type | valeur par défaut
 |---|---|---
@@ -111,11 +118,15 @@ Permet de garder la session de Pronote en vie. (évite de se re-identifier à ch
 |Homeworks |  OBJECT | { ... }
 |- display | BOOLEAN | true
 |- searchDays | NUMBER | 7
+|- numberDays | NUMBER | 1
 |- displayDescription | BOOLEAN | true
+|- displayDone | BOOLEAN | true
 
 * `display`: Affiche les devoirs à faire.
 * `searchDays`: Période de recherche pour les devoirs. Par défaut: les 7 prochains jours.
+* `numberDays`: Affiche les devoirs sur le nombre de jours défini.
 * `displayDescription`: Affiche la description du devoir à effectuer.
+* `displayDone`: Indique les devoirs effectués.
 
 ### Champ `Holidays: {}`
 |Champ (-Sous champ) | type | valeur par défaut
