@@ -34,6 +34,7 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
     studentNumber: 1, // only for parent account
     updateInterval: "1h",
     PronoteKeepAlive: false, // testing
+    PeriodType: "semester",
     Header: {
       displayEstablishmentName: true,
       displayStudentName: true,
@@ -60,7 +61,9 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
     Homeworks: {
       display: true,
       searchDays: 7,
-      displayDescription: true
+      numberDays: 1,
+      displayDescription: true,
+      displayDone: true
     },
     Holidays: {
       display: true,
