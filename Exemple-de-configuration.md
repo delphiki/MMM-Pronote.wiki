@@ -7,13 +7,20 @@ Pour ceci utilisez le fichier de configuration de MagicMirror `config.js` pour c
 {
   module: "MMM-Pronote",
   position: "top_center",
+  configDeepMerge: true,
   config: {
     debug: false,
-    url: null,
-    username: null,
-    password: null,
-    cas: 'none',
-    account: 'student',
+    Account: 1,
+    Accounts: [
+      {
+        url: null,
+        username: null,
+        password: null,
+        cas: 'none',
+        account: 'student',
+        studentNumber: 1, // only for parent account
+      }
+    ],
   }
 },
 ```
@@ -24,16 +31,22 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
 {
   module: "MMM-Pronote",
   position: "top_center",
+  configDeepMerge: true,
   config: {
-    debug: true, // set it to false if you want no debug in console
-    url: null,
-    username: null,
-    password: null,
-    cas: 'none',
-    account: 'student',
-    studentNumber: 1, // only for parent account
-    updateInterval: "1h",
-    PronoteKeepAlive: false, // testing
+    debug: false,
+    Account: 1,
+    Accounts: [
+      {
+        url: null,
+        username: null,
+        password: null,
+        cas: 'none',
+        account: 'student',
+        studentNumber: 1, // only for parent account
+      }
+    ],
+    rotateAccount: true,
+    updateInterval: "10m",
     PeriodType: "semester",
     Header: {
       displayEstablishmentName: true,
@@ -64,6 +77,16 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
       numberDays: 1,
       displayDescription: true,
       displayDone: true
+    },
+    Absences: {
+      display: true,
+      searchDays: 7,
+      number: 1
+    },
+    Delays: {
+      display: true,
+      searchDays: 7,
+      number: 1
     },
     Holidays: {
       display: true,
