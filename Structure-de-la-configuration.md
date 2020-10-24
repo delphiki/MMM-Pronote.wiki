@@ -5,11 +5,9 @@
 {
   module: "MMM-Pronote",
   position: "top_center",
+  configDeepMerge: true,
   config: {
-    debug: true,
-    url: null,
-    username: null,
-    password: null,
+    debug: false,
     ...
   }
 },
@@ -24,32 +22,39 @@
 
 Si vous définissez `debug` sur true `true`, les logs détaillé seront écrit en console. (généralement réservé aux développeurs)
 
-### Champ `url`, `username`, `password`, `cas`, `account`, `studentNumber`
-
+### Champ `Account`
 |Champ | type | valeur par défaut
 |---|---|---
-|url | STRING | null
-|username | STRING | null
-|password | STRING | null
-|cas | STRING | none
-|account | STRING | student
+|Account | NUMBER | 1
+
+Défini le numéro du compte par défaut au démarrage de pronote  (d'apres Accounts: [])
+
+### Champ `Accounts: []`
+|Champ | type | valeur par défaut
+|---|---|---
+|Accounts | ARRAY of OBJECT | [ {...},{...} ]
+|- url | STRING | null
+|- username | STRING | null
+|- password | STRING | null
+|- cas | STRING | none
+|- account | STRING | student
+|- studentNumber| NUMBER | 1
 
 Voir comment se connecter à [[Pronote]]
+
+### Champ `rotateAccount`
+|Champ | type | valeur par défaut
+|---|---|---
+|rotateAccount | BOOLEAN | true
+
+en cas de multi-compte, effectue un changement de compte automatiquement à chaque `updateInterval`
 
 ### Champ `updateInterval`
 |Champ | type | valeur par défaut
 |---|---|---
-|updateInterval | STRING | "1h"
+|updateInterval | STRING | "10m"
 
 delai de mises à jour automatique de `Pronote`. la valeur doit être exprimé en `h`, `m` et/ou `s` pour Heures, Minutes, Secondes.
-
-### Champ `PronoteKeepAlive`
-|Champ | type | valeur par défaut
-|---|---|---
-|PronoteKeepAlive | BOOLEAN | false
-
-Permet de garder la session de Pronote en vie. (évite de se re-identifier à chaque fois. Gain de temps pour récupérer les données)<br>
-*Actuellement en cours de test, laissez sur `false` est mieux pour le moment*
 
 ### Champ `PeriodType`
 |Champ | type | valeur par défaut
@@ -127,6 +132,30 @@ Permet de choisir la périodicité de votre établissement: `semester` pour seme
 * `numberDays`: Affiche les devoirs sur le nombre de jours défini.
 * `displayDescription`: Affiche la description du devoir à effectuer.
 * `displayDone`: Indique les devoirs effectués.
+
+### Champ `Absences: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Absences |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- searchDays | NUMBER | 7
+|- number| NUMBER | 1
+
+* `display`: Affiche les absences.
+* `searchDays`: Période de recherche pour les absences. Par défaut: les 7 derniers jours.
+* `number`: Affiche uniquement les X dernières absences.
+
+### Champ `Delays: {}`
+|Champ (-Sous champ) | type | valeur par défaut
+|---|---|---
+|Delays |  OBJECT | { ... }
+|- display | BOOLEAN | true
+|- searchDays | NUMBER | 7
+|- number| NUMBER | 1
+
+* `display`: Affiche les retards.
+* `searchDays`: Période de recherche pour les retards. Par défaut: les 7 derniers jours.
+* `number`: Affiche uniquement les X derniers retards.
 
 ### Champ `Holidays: {}`
 |Champ (-Sous champ) | type | valeur par défaut
