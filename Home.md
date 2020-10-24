@@ -24,8 +24,6 @@ Ce module permet d'afficher les informations du `Pronote` de votre enfant (ou de
 5) Comment se connecter à [[Pronote]]
 6) [[Mises à jour]]
 ---
-## [[Change logs]]
----
 ## Credits
   * Programmeurs:
     * @bugsounet
