@@ -34,7 +34,8 @@ Voici les `cas` possible:
 
 - Académie d'Orleans-Tours (CAS : ac-orleans-tours)
 - Académie de Besançon (CAS : ac-besancon)
-- Académie de Bordeaux (CAS : ac-bordeaux)
+- Académie de Bordeaux (CAS : ac-bordeaux) (bv.ac-bordeaux.fr)
+- Académie de Bordeaux 2 (CAS : ac-bordeaux2) (idp-fim-ts.ac-bordeaux.fr)
 - Académie de Caen (CAS : ac-caen)
 - Académie de Clermont-Ferrand (CAS : ac-clermont)
 - Académie de Dijon (CAS : ac-dijon)
@@ -60,6 +61,7 @@ Voici les `cas` possible:
 - ENT "Somme" (CAS : somme)
 - ENT "Toutatice" (Rennes) (CAS : toutatice)
 - ENT "Île de France" (CAS : iledefrance)
+- ENT "Paris Classe Numerique" (CAS : parisclassenumerique)
 - ENT "Lycee Jean Renoir Munich" (CAS : ljr-munich)
 - ENT "L'eure en Normandie" (CAS : Eure-Normandie)
 
@@ -68,9 +70,6 @@ Voici les `cas` possible:
 dans ce cas la valeur `cas` sera `cas: "hdf",`
   * Il est possible que votre établissement vous donne directement l'adresse de Pronote sans passer par l'identification du portail académique<br>
 dans ce cas, il suffit de définir votre `cas` avec la valeur: `cas: "none",`
-
-
-
 
 
 ## `account`
@@ -94,11 +93,71 @@ Vous avez 2 enfants dans le même établissement: Bugsounet et Bugsounette
 
 En essayant de definir `studentNumber: 1,` si vous avez Bugsounet<br>
 Dans ce cas: `studentNumber: 2,` sera Bugsounette<br>
-(ou inversement ! a vous de tester !)
+(ou inversement ! à vous de tester !)
 
-* Si vous utilisez [MMM-GoogleAssistant](https://github.com/bugsounet/MMM-GoogleAssistant), un recipe a été créé afin de basculer de compte
+# Exemple de configuration en compte simple
+```
+    Account: 1,
+    Accounts: [
+      {
+        url: "https://myurl.com/pronote",
+        username: "mylogin",
+        password: "mypassword",
+        cas: "hdf",
+        account: 'parent',
+        studentNumber: 1, // only for parent account
+      }
+    ],
+```
+
+# Exemple de configuration en compte multiple
+```
+    Account: 1,
+    Accounts: [
+      {
+        // compte numéro 1
+        url: "https://myurl.com/pronote",
+        username: "mylogin",
+        password: "mypassword",
+        cas: "hdf",
+        account: 'parent',
+        studentNumber: 1, // only for parent account
+      },
+      {
+        // compte numéro 2
+        url: "https://myurl.com/pronote",
+        username: "mylogin",
+        password: "mypassword",
+        cas: "hdf",
+        account: 'parent',
+        studentNumber: 2, // only for parent account
+      },
+      {
+        // compte numéro 3
+        url: "https://myotherurl.com/pronote",
+        username: "myotherlogin",
+        password: "myotherpassword",
+        cas: "hdf",
+        account: 'parent',
+        studentNumber: 1, // only for parent account
+      },
+    ],
+```
+Ceci est un exmple de configuration avec 3 enfants !
+* compte numero 1 : le 1er enfant identifié à l'etablisement 1
+* compte numero 2 : le 2ème enfant est dans le même établisement donc seul le `studentNumber` change
+* compte numero 3 : le 3eme enfant dans un autre établisement
+
+A Noter `Account: 1`: permet de définir le compte par defaut à afficher (ici le compte numéro 1)
+
+# MMM-GoogleAssistant
+Si vous utilisez [MMM-GoogleAssistant](https://github.com/bugsounet/MMM-GoogleAssistant), un recipe a été créé afin de basculer de compte
   * Copier le fichier `with-Pronote.js` situé dans le repertoire `resources`
   * Placer ce dernier dans le repertoire `recipes` de [MMM-GoogleAssistant](https://github.com/bugsounet/MMM-GoogleAssistant/wiki)
   * Ajoutez le a la configuration de vos recipes
 
-Pour basculer de compte dite simplement apres voir activer l'assistant: `Pronote enfant <numéro>`
+Pour basculer de compte dite simplement apres voir activer l'assistant: `Pronote <numéro>`
+# MMM-TelegramBot
+Si vous utilisez [MMM-TelegramBot](https://github.com/bugsounet/MMM-TelegramBot), une commande a été créé afin de basculer de compte
+
+`/pronote <numéro du compte>`
