@@ -1,5 +1,7 @@
 # Installation
 
+Attention: MMM-Pronote demande au minimum MagicMirror v2.13.0 pour fonctionner
+
 L'installation de MMM-Pronote est disponible sur 2 dépôts
 
 * @bugsounet
