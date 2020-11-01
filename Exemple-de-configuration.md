@@ -10,14 +10,13 @@ Pour ceci utilisez le fichier de configuration de MagicMirror `config.js` pour c
   configDeepMerge: true,
   config: {
     debug: false,
-    Account: 1,
     Accounts: [
       {
         url: null,
         username: null,
         password: null,
-        cas: 'none',
-        account: 'student',
+        cas: "none",
+        account: "parent",
         studentNumber: 1, // only for parent account
       }
     ],
@@ -34,25 +33,33 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
   configDeepMerge: true,
   config: {
     debug: false,
-    Account: 1,
+    defaultAccount: 1,
     Accounts: [
       {
         url: null,
         username: null,
         password: null,
-        cas: 'none',
-        account: 'student',
+        cas: "none",
+        account: "student"
+      },
+      {
+        url: null,
+        username: null,
+        password: null,
+        cas: "none",
+        account: "parent",
         studentNumber: 1, // only for parent account
       }
     ],
     rotateAccount: true,
-    updateInterval: "10m",
+    rotateInterval: "1m",
+    updateInterval: "15m",
     PeriodType: "semester",
     Header: {
       displayEstablishmentName: true,
       displayStudentName: true,
       displayStudentClass: true,
-      displayAvatar: true // ne fonctionne pas avec le compte parent
+      displayAvatar: true
     },
     Timetables: {
       displayActual: true,
@@ -91,6 +98,11 @@ Cette configuration est la configuration par défaut, si vous ne définissez auc
     Holidays: {
       display: true,
       number: 3
+    },
+    NPMCheck: {
+      useChecker: true,
+      delay: "45m",
+      useAlert: true
     }
   }
 },
