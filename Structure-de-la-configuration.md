@@ -22,10 +22,10 @@
 
 Si vous définissez `debug` sur true `true`, les logs détaillé seront écrit en console. (généralement réservé aux développeurs)
 
-### Champ `Account`
+### Champ `defaultAccount`
 |Champ | type | valeur par défaut
 |---|---|---
-|Account | NUMBER | 1
+|defaultAccount | NUMBER | 1
 
 Défini le numéro du compte par défaut au démarrage de pronote  (d'apres Accounts: [])
 
@@ -47,14 +47,21 @@ Voir comment se connecter à [[Pronote]]
 |---|---|---
 |rotateAccount | BOOLEAN | true
 
-en cas de multi-compte, effectue un changement de compte automatiquement à chaque `updateInterval`
+en cas de multi-compte, effectue un changement de compte automatiquement à chaque `rotateInterval`
+
+### Champ `rotateInterval`
+|Champ | type | valeur par défaut
+|---|---|---
+|rotateInterval | STRING | "1m"
+
+Si multi-comptes, temps d'affichage des comptes. La valeur doit être exprimé en `h`, `m` et/ou `s` pour Heures, Minutes, Secondes.
 
 ### Champ `updateInterval`
 |Champ | type | valeur par défaut
 |---|---|---
-|updateInterval | STRING | "10m"
+|updateInterval | STRING | "15m"
 
-delai de mises à jour automatique de `Pronote`. la valeur doit être exprimé en `h`, `m` et/ou `s` pour Heures, Minutes, Secondes.
+Delai de mises à jour automatique des comptes de `Pronote`. La valeur doit être exprimé en `h`, `m` et/ou `s` pour Heures, Minutes, Secondes.
 
 ### Champ `PeriodType`
 |Champ | type | valeur par défaut
@@ -166,3 +173,18 @@ Permet de choisir la périodicité de votre établissement: `semester` pour seme
 
 * `display`: Affiche les prochaines vacances.
 * `number`: Nombre de vacances a venir à afficher.
+
+### Champ `NPMCheck: {}`
+
+Ceci permet de vérifier les mise à jours des librairie NPM @bugsounet utilisées.<br>
+MMM-Pronote utilise des librairies npm @bugsounet et malheureusement le module de notification par defaut n'est pas programmé pour afficher les mise a jours de mes librairies personnelles<br>
+Vous pouvez utiliser le module `alert` pour afficher les mise à jours ou le nouveau module de notification [MMM-UpdateNotification](https://github.com/bugsounet/MMM-UpdateNotification) pour une mise a jour automatique
+
+|field | type | default value
+|---|---|---
+|NPMCheck | OBJECT | { ... }
+|-useAlert | BOOLEAN | true
+
+- useAlert: si défini sur `true`, le module utilisera le module `alert` pour vous avertir; si defini sur `false`, le module utilisera [MMM-UpdateNotification](https://github.com/bugsounet/MMM-UpdateNotification)
+
+MMM-UpdateNotification est pre-reglé pour faire les mise à jour automatiquement de MMM-Pronote !
