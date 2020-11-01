@@ -1,6 +1,6 @@
 # Se connecter au Serveur de Pronote
 
-Le serveur de Pronote a besoin d'information pour se connecter:
+Le serveur de Pronote a besoin d'informations pour se connecter:
 
  * L'adresse de connection de votre pronote `url`
  * Votre nom d'utilisateur `username`, de votre mot de passe `password`.
@@ -10,7 +10,15 @@ Le serveur de Pronote a besoin d'information pour se connecter:
 
 Détaillons ceci :) 
 
-## `url`
+## Determination de `url` et `cas`
+
+2 Méthode sont disponibles
+
+### 1) Méthode avec le script [[getCAS.js]] (Béta)
+
+### 2) Méthode manuelle
+
+#### `url`
 
 L'adresse de connexion est l'adresse version PC de votre site de pronote.
 Il suffit de copier l'adresse de connexion et la coller dans le champ `url`
@@ -21,12 +29,7 @@ Example en image:
 
 dans cette exemple le champ url serait : `url = "https://0590083v.index-education.net/pronote/",`
 
-## `username` et `password`
-
-username : nom d'utilisateur fourni par l’académie ou l'établissement scolaire
-password : mot de passe fourni par l’académie ou l'établissement scolaire
-
-## `cas`
+#### `cas`
 
 Géo-Localisation afin d’accéder a pronote selon l'identifiant fourni par l’établissement scolaire selon votre région
 
@@ -71,6 +74,10 @@ dans ce cas la valeur `cas` sera `cas: "hdf",`
   * Il est possible que votre établissement vous donne directement l'adresse de Pronote sans passer par l'identification du portail académique<br>
 dans ce cas, il suffit de définir votre `cas` avec la valeur: `cas: "none",`
 
+## `username` et `password`
+
+username : nom d'utilisateur fourni par l’académie ou l'établissement scolaire
+password : mot de passe fourni par l’académie ou l'établissement scolaire
 
 ## `account`
 
